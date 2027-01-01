@@ -1,0 +1,31 @@
+<UserControl x:Class="StudentGradeManagement.AssessmentView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<DockPanel>
+ <TextBlock DockPanel.Dock="Top" Text="Assessments" Style="{StaticResource PageTitle}"/>
+ <Border DockPanel.Dock="Left" Width="290" Margin="0,0,16,0" VerticalAlignment="Top" Style="{StaticResource Card}">
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+   <Label Content="Subject"/><ComboBox ItemsSource="{Binding Subjects}" SelectedItem="{Binding Subject}" DisplayMemberPath="Name"/>
+   <Label Content="Assessment name"/><TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+   <Label Content="Maximum marks"/><TextBox Text="{Binding MaxMarks, UpdateSourceTrigger=PropertyChanged}"/>
+   <Label Content="Weighting %"/><TextBox Text="{Binding Weighting, UpdateSourceTrigger=PropertyChanged}"/>
+   <UniformGrid Columns="2" Margin="0,6,-8,0">
+    <Button Content="Add" Command="{Binding AddCommand}" Style="{StaticResource MainButton}"/>
+    <Button Content="Update" Command="{Binding UpdateCommand}" Style="{StaticResource MainButton}"/>
+    <Button Content="Delete" Command="{Binding DeleteCommand}" Style="{StaticResource PlainButton}"/>
+    <Button Content="Clear" Command="{Binding ClearCommand}" Style="{StaticResource PlainButton}"/>
+   </UniformGrid>
+  </StackPanel></ScrollViewer>
+ </Border>
+ <Border Style="{StaticResource Card}"><DockPanel>
+  <Border DockPanel.Dock="Bottom" Background="{StaticResource Tint}" CornerRadius="4" Padding="14,10" Margin="0,14,0,0">
+   <TextBlock Text="{Binding Total}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryDark}"/>
+  </Border>
+  <DataGrid ItemsSource="{Binding Components}" SelectedItem="{Binding Selected}"><DataGrid.Columns>
+   <DataGridTextColumn Header="Assessment ID" Binding="{Binding Id}" Width="*"/>
+   <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="1.6*"/>
+   <DataGridTextColumn Header="Max marks" Binding="{Binding MaxMarks}" Width="*"/>
+   <DataGridTextColumn Header="Weighting %" Binding="{Binding Weighting}" Width="*"/>
+   <DataGridTextColumn Header="Subject ID" Binding="{Binding SubjectId}" Width="*"/>
+  </DataGrid.Columns></DataGrid>
+ </DockPanel></Border>
+</DockPanel>
+</UserControl>

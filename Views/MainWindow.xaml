@@ -1,0 +1,13 @@
+<Window x:Class="StudentGradeManagement.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:StudentGradeManagement"
+        Title="Student Assessment and Grade Management System" Width="1200" Height="720"
+        WindowStartupLocation="CenterScreen">
+ <TabControl TabStripPlacement="Left">
+  <TabItem Header="Dashboard"><v:DashboardView/></TabItem>
+  <TabItem Header="Students"><v:StudentView/></TabItem>
+  <TabItem Header="Subjects"><v:SubjectView/></TabItem>
+  <TabItem Header="Assessments"><v:AssessmentView/></TabItem>
+  <TabItem Header="Marks Entry"><v:MarksEntryView/></TabItem>
+  <TabItem Header="Settings"><TextBlock Text="Settings: coming in a later milestone" FontSize="20" Foreground="{StaticResource Muted}"/></TabItem>
+ </TabControl>
+</Window>

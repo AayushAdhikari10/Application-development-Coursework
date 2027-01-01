@@ -1,0 +1,42 @@
+<UserControl x:Class="StudentGradeManagement.DashboardView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <Style x:Key="Tile" TargetType="Border" BasedOn="{StaticResource Card}"><Setter Property="Margin" Value="0,0,16,16"/></Style>
+  <DataTemplate x:Key="Bar">
+   <Grid Margin="0,4">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition/><ColumnDefinition Width="60"/></Grid.ColumnDefinitions>
+    <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}"/>
+    <ProgressBar Grid.Column="1" Maximum="100" Value="{Binding Percent, Mode=OneWay}" Height="14" Foreground="{StaticResource Primary}" Background="{StaticResource Tint}" BorderThickness="0"/>
+    <TextBlock Grid.Column="2" Text="{Binding Text}" HorizontalAlignment="Right"/>
+   </Grid>
+  </DataTemplate>
+ </UserControl.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel>
+   <TextBlock Text="Dashboard" Style="{StaticResource PageTitle}" Margin="0"/>
+   <TextBlock Text="{Binding Message}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,14"/>
+   <UniformGrid Columns="4">
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="Total students" Foreground="{StaticResource Muted}"/><TextBlock Text="{Binding StudentCount}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Primary}"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="Total subjects" Foreground="{StaticResource Muted}"/><TextBlock Text="{Binding SubjectCount}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Primary}"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="Class average" Foreground="{StaticResource Muted}"/><TextBlock Text="{Binding Average}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Primary}"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="Pass rate" Foreground="{StaticResource Muted}"/><TextBlock Text="{Binding PassRate}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Primary}"/></StackPanel></Border>
+   </UniformGrid>
+   <UniformGrid Columns="2">
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="Grade distribution" Style="{StaticResource CardTitle}"/><ItemsControl ItemsSource="{Binding Grades}" ItemTemplate="{StaticResource Bar}" Focusable="False"/></StackPanel></Border>
+    <Border Style="{StaticResource Tile}"><StackPanel><TextBlock Text="Subject average" Style="{StaticResource CardTitle}"/><ItemsControl ItemsSource="{Binding Subjects}" ItemTemplate="{StaticResource Bar}" Focusable="False"/></StackPanel></Border>
+   </UniformGrid>
+   <Border Style="{StaticResource Tile}">
+    <StackPanel>
+     <TextBlock Text="Students needing support" Style="{StaticResource CardTitle}"/>
+     <TextBlock Text="{Binding SupportMessage}" Foreground="{StaticResource Muted}"/>
+     <DataGrid ItemsSource="{Binding Support}" MaxHeight="220"><DataGrid.Columns>
+   <DataGridTextColumn Header="ID" Binding="{Binding Student.StudentNumber}" Width="*"/>
+   <DataGridTextColumn Header="Name" Binding="{Binding Student.FullName}" Width="1.5*"/>
+   <DataGridTextColumn Header="Subject" Binding="{Binding Subject.Name}" Width="1.5*"/>
+   <DataGridTextColumn Header="Percentage" Binding="{Binding Percentage, StringFormat={}{0}%}" Width="*"/>
+   <DataGridTextColumn Header="Grade" Binding="{Binding Grade.Grade}" Width="*"/>
+     </DataGrid.Columns></DataGrid>
+    </StackPanel>
+   </Border>
+  </StackPanel>
+ </ScrollViewer>
+</UserControl>
